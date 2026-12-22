@@ -1,0 +1,5 @@
+{
+  "project": "vMAR.LSS.Lexico",
+  "module": "lexico",
+  "target": "lss_lexico_cli"
+}

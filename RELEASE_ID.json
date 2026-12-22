@@ -1,0 +1,13 @@
+{
+  "project": "vMAR.LSS.Lexico",
+  "software_version": "0.1.0-h04",
+  "milestone": "LSS-H04",
+  "status": "local-candidate",
+  "dependencies": [
+    {"repository": "https://github.com/RubenMoreValencia/vMAR.LSS", "milestone": "H02"},
+    {"repository": "https://github.com/RubenMoreValencia/vMAR.LSS.ES", "milestone": "H03"}
+  ],
+  "dependency_commit_shas": "pending local revision verification",
+  "macos_acceptance": "pending",
+  "r_acceptance": "pending"
+}

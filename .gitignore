@@ -1,0 +1,13 @@
+/build*/
+/.idea/
+/.DS_Store
+.Rhistory
+.Rproj.user/
+__pycache__/
+
+.build-python/
+__pycache__/
+*.pyc
+.providers/
+build-h12/
+release-h12/
