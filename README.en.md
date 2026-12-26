@@ -41,3 +41,5 @@ From the project root, run examples with PYTHONPATH=python to enable imports.
 ## Validation and publication
 
 See RELEASE_ID.json for historical status and docs/VALIDACION_PUBLICACION.md for current checks. Preserve contracts and R references. Publish this directory as the repository root. The owner manages commits and publication.
+
+H22 adds contextual contracts and pilot validation. See docs/VALIDACION_H22.md and docs/CONTRATO_H22.md.

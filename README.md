@@ -41,3 +41,7 @@ Desde la raíz, ejecuta los ejemplos con PYTHONPATH=python para habilitar las im
 ## Validación y publicación
 
 Consulta RELEASE_ID.json para el estado histórico y docs/VALIDACION_PUBLICACION.md para las comprobaciones actuales. Conserva los contratos y referencias R. Publica el contenido de esta carpeta como raíz del repositorio. Los commits y la publicación corresponden al propietario.
+
+## LSS-H22 · Candidato de validación
+
+La revisión H22 añade contratos contextuales compatibles con las interfaces existentes. Consulte [la validación](docs/VALIDACION_H22.md) para el alcance y las limitaciones.

@@ -1,13 +1,14 @@
 #ifndef VMAR_LSS_LEXICO_H
 #define VMAR_LSS_LEXICO_H
 #include <stddef.h>
+#include "vmar_lss/context.h"
 #include "vmar_lss_es/resources.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LSS_LEX_VERSION "0.1.0-h04"
+#define LSS_LEX_VERSION "0.1.1-h22-candidate"
 typedef enum { LSS_LEX_LEGACY_ES=0, LSS_LEX_PRESERVE_ES=1 } lss_lex_profile;
-typedef enum { LSS_LEX_OK=0,LSS_LEX_ARGUMENT=1,LSS_LEX_UTF8=2,LSS_LEX_MEMORY=3 } lss_lex_status;
+typedef enum { LSS_LEX_OK=0,LSS_LEX_ARGUMENT=1,LSS_LEX_UTF8=2,LSS_LEX_MEMORY=3,LSS_LEX_CAPACITY=4 } lss_lex_status;
 typedef struct lss_lex_engine lss_lex_engine;
 typedef struct {
  char *normalized;
@@ -26,6 +27,14 @@ lss_lex_status lss_lex_normalize(const char *text,lss_lex_profile profile,char *
 void lss_lex_string_free(char *text);
 /* normalized is owned by result; other strings are borrowed or static. */
 lss_lex_status lss_lex_resolve(const lss_lex_engine *engine,const char *token,lss_lex_result *out);
+/* Contextual v1 preserves accents and ñ and composes supported combining
+   sequences. Returns all distinct matching IDs, in resource order. Candidate
+   strings are borrowed until engine/bundle destruction. Category is populated;
+   other features remain NULL until independently annotated by the caller.
+   Query with out=NULL, capacity=0 to obtain needed. On insufficient capacity
+   returns LSS_LEX_CAPACITY without writing candidates. Historical API unchanged. */
+lss_lex_status lss_lex_context_candidates(const lss_lex_engine *engine,const char *token,
+ lss_ctx_candidate *out,size_t capacity,size_t *needed);
 void lss_lex_result_clear(lss_lex_result *result);
 lss_lex_status lss_lex_analyze(const lss_lex_engine *engine,const char *text,lss_lex_analysis **out);
 void lss_lex_analysis_free(lss_lex_analysis *analysis);

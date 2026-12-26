@@ -1,13 +1,17 @@
 {
   "project": "vMAR.LSS.Lexico",
-  "software_version": "0.1.0-h04",
-  "milestone": "LSS-H04",
-  "status": "local-candidate",
-  "dependencies": [
-    {"repository": "https://github.com/RubenMoreValencia/vMAR.LSS", "milestone": "H02"},
-    {"repository": "https://github.com/RubenMoreValencia/vMAR.LSS.ES", "milestone": "H03"}
-  ],
-  "dependency_commit_shas": "pending local revision verification",
-  "macos_acceptance": "pending",
-  "r_acceptance": "pending"
+  "version": "0.1.1-h22-candidate",
+  "milestone": "LSS-H22",
+  "state": "candidate-local-validation",
+  "api_change": "additive",
+  "abi": "existing ABI retained; new symbols in core and multilingual/lexical APIs",
+  "formal_acceptance": "pending-owner",
+  "publication": "owner-managed",
+  "previous_release": "docs/RELEASE_PRE_H22.json",
+  "validation": {
+    "linux_release": "passed",
+    "macos": "pending",
+    "R": "pending",
+    "full_h22": "pending"
+  }
 }

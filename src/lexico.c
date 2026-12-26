@@ -1,5 +1,6 @@
 #include "vmar_lss_lexico/lexico.h"
 #include "vmar_lss/lss.h"
+#include "vmar_lss/infra.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -212,4 +213,51 @@ lss_lex_status lss_lex_analyze(const lss_lex_engine *e,const char *text,lss_lex_
   a->items[a->count].start=start;a->items[a->count].end=i;a->count++;
  }
  *out=a;return LSS_LEX_OK;
+}
+
+/* Compare contextual keys without changing historical normalization. */
+static lss_lex_status same_key(const char *s,const char *key,int *same){
+ char *k=NULL;int st=lss_ctx_key(s,&k);
+ if(st)return st==2?LSS_LEX_MEMORY:LSS_LEX_ARGUMENT;
+ *same=!strcmp(k,key);vmar_lss_string_free(k);return LSS_LEX_OK;
+}
+lss_lex_status lss_lex_context_candidates(const lss_lex_engine *e,const char *token,
+ lss_ctx_candidate *out,size_t capacity,size_t *needed){
+ if(!needed)return LSS_LEX_ARGUMENT;
+ *needed=0;if(!e||!token||(!out&&capacity))return LSS_LEX_ARGUMENT;
+ char *key=NULL;int st=lss_ctx_key(token,&key);
+ if(st)return st==2?LSS_LEX_MEMORY:LSS_LEX_UTF8;
+ if(!*key){vmar_lss_string_free(key);return LSS_LEX_OK;}
+ lss_ctx_candidate *tmp=e->n?calloc(e->n,sizeof(*tmp)):NULL;
+ if(e->n&&!tmp){vmar_lss_string_free(key);return LSS_LEX_MEMORY;}
+ size_t count=0;
+ for(size_t i=0;i<e->n;i++){
+  const struct entry *x=&e->entries[i];int same=0;unsigned priority=0;
+  const char *method=NULL,*rule=NULL;
+  lss_lex_status s=same_key(value(e->bundle,0,i,"palabra"),key,&same);
+  if(s!=LSS_LEX_OK){free(tmp);vmar_lss_string_free(key);return s;}
+  if(same){method="diccionario";rule="coincidencia_palabra_lexico";}
+  if(!same){
+   s=same_key(x->lemma,key,&same);
+   if(s!=LSS_LEX_OK){free(tmp);vmar_lss_string_free(key);return s;}
+   if(same){priority=1;method="lema";rule="coincidencia_lema_lexico";}
+  }
+  if(!same)for(size_t j=0;j<e->nv;j++){
+   if(!e->variants[j].id||strcmp(x->id,e->variants[j].id))continue;
+   s=same_key(value(e->bundle,4,j,"forma"),key,&same);
+   if(s!=LSS_LEX_OK){free(tmp);vmar_lss_string_free(key);return s;}
+   if(same){priority=2;method="variante";rule=e->variants[j].rule;break;}
+  }
+  if(same){
+   lss_ctx_candidate c={0};
+   c.id=x->id;c.lemma=x->lemma;c.method=method;c.evidence=rule;c.priority=priority;
+   c.features.value[LSS_CTX_CATEGORY]=x->category;
+   tmp[count++]=c;
+  }
+ }
+ *needed=count;
+ if(out&&capacity>=count&&count)memcpy(out,tmp,count*sizeof(*tmp));
+ free(tmp);vmar_lss_string_free(key);
+ if(!out&&capacity==0)return LSS_LEX_OK;
+ return capacity<count?LSS_LEX_CAPACITY:LSS_LEX_OK;
 }
